@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikolac Photography | Fotografija</title>
+    <link rel="icon" href="logo.jpeg" type="image/x-icon">
+    <style>
+
+/* OSNOVNE POSTAVKE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111111;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.subtitle {
+    color: #aaaaaa;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+
+/* HEADER */
+
+.header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111111;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-size: 17px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.logo span {
+    color: #b99a72;
+}
+
+.header nav {
+    display: flex;
+    gap: 32px;
+}
+
+.header nav a {
+    color: #cccccc;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.header nav a:hover {
+    color: #b99a72;
+}
+
+.menu-icon {
+    display: none;
+}
+
+
+/* NASLOVNA */
+
+.hero {
+    min-height: 680px;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.78),
+            rgba(0,0,0,0.15)
+        ),
+        url("naslovna.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 82px);
+    line-height: 1.08;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.hero-text {
+    color: #dddddd;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin-bottom: 35px;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 16px 28px;
+    border: 1px solid #ffffff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #ffffff;
+    color: #111111;
+}
+
+
+/* NASLOV SEKCIJE */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.section-heading > p:last-child {
+    color: #999999;
+    font-size: 14px;
+}
+
+
+/* GALERIJA */
+
+.photo-gallery {
+    columns: 3;
+    column-gap: 15px;
+    padding: 0 1%;
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+    break-inside: avoid;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.photo-gallery img:hover {
+    opacity: 0.8;
+}
+
+
+/* PRIKAZ PREKO CIJELOG EKRANA */
+
+.photo-viewer {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.photo-viewer.active {
+    display: flex;
+}
+
+.photo-viewer img {
+    max-width: 90%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 42px;
+    color: white;
+    cursor: pointer;
+    font-weight: 200;
+}
+
+.photo-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    padding: 15px;
+}
+
+.photo-arrow:hover {
+    color: #b99a72;
+}
+
+.photo-arrow.prev {
+    left: 20px;
+}
+
+.photo-arrow.next {
+    right: 20px;
+}
+
+@media (max-width: 480px) {
+    .photo-gallery {
+        columns: 2;
+    }
+}
+
+
+
+/* O MENI */
+
+.about {
+    padding: 110px 10%;
+    background: #191919;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.about-image img {
+    height: 570px;
+}
+
+.about-content h2 {
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.about-content p:not(.subtitle) {
+    color: #aaaaaa;
+    font-size: 15px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+
+/* USLUGE */
+
+.services {
+    padding: 120px 8%;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #333333;
+    border: 1px solid #333333;
+}
+
+.service {
+    background: #111111;
+    padding: 55px 40px;
+    transition: 0.3s;
+}
+
+.service:hover {
+    background: #1d1d1d;
+}
+
+.service h3 {
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.service p {
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* KONTAKT */
+
+.contact {
+    text-align: center;
+    padding: 130px 20px;
+    background: #191919;
+}
+
+.contact h2 {
+    font-size: 43px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.contact > p:not(.subtitle) {
+    color: #aaaaaa;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+
+/* PODNOŽJE */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    background: #0b0b0b;
+}
+
+.footer-logo {
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #777777;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+
+/* MOBITELI I TABLETI */
+
+@media (max-width: 800px) {
+
+    .header {
+        height: auto;
+        min-height: 75px;
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .header nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 600px;
+        height: 75vh;
+        padding: 0 7%;
+    }
+
+    .photo-gallery {
+        columns: 2;
+        column-gap: 10px;
+    }
+
+    .photo-gallery img {
+        margin-bottom: 10px;
+    }
+
+    .photo-viewer {
+        padding: 15px;
+    }
+
+    .photo-viewer img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .photo-arrow {
+        font-size: 25px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 80px 7%;
+    }
+
+    .about-image img {
+        height: 400px;
+    }
+
+    .about-content h2 {
+        font-size: 35px;
+    }
+
+    .services {
+        padding: 80px 5%;
+    }
+
+    .contact h2 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 300px;
+    }
+
+    .gallery-item.tall,
+    .gallery-item.wide {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="" class="logo">NIKOLAC<span>.</span>PHOTOGRAPHY</a>
+
+    <nav>
+        <a href="#pocetna">Početna</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#omeni">O meni</a>
+        <a href="usluge.html">Usluge</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+
+    <div class="menu-icon">☰</div>
+</header>
+
+<main>
+
+    <!-- NASLOVNA -->
+
+    <section class="hero" id="pocetna">
+        <div class="hero-content">
+            <p class="subtitle">VIZUALNI SADRŽAJ • DRONOVI • WEB DIZAJN</p>
+            <h1>Nikolac<br>photography<br>SITE</h1>
+            <p class="hero-text">
+            Kreativna rješenja, jedinstvene perspektive i digitalna prezentacija vaših ideja.
+            </p>
+            <a href="#galerija" class="main-button">Pogledajte galeriju</a>
+        </div>
+    </section>
+
+
+    <!-- GALERIJA -->
+
+    
+<section class="gallery-section" id="galerija">
+
+    <div class="section-heading">
+        <p><br></p>
+        <h2>Neke slike</h2>
+        <p>Odabrani trenuci zabilježeni mojim objektivom.</p>
+    </div>
+
+    <div class="photo-gallery">
+
+        <img src="slika_1.jpeg" alt="Fotografija 1" onclick="openPhoto(this)">
+        <img src="slika_2.jpeg" alt="Fotografija 2" onclick="openPhoto(this)">
+        <img src="slika_3.jpeg" alt="Fotografija 3" onclick="openPhoto(this)">
+        <img src="slika_4.jpeg" alt="Fotografija 4" onclick="openPhoto(this)">
+        <img src="slika_5.jpeg" alt="Fotografija 5" onclick="openPhoto(this)">
+        <img src="slika_6.jpeg" alt="Fotografija 6" onclick="openPhoto(this)">
+        <img src="slika_7.jpeg" alt="Fotografija 7" onclick="openPhoto(this)">
+        <img src="slika_8.jpeg" alt="Fotografija 8" onclick="openPhoto(this)">
+        <img src="slika_9.jpeg" alt="Fotografija 9" onclick="openPhoto(this)">
+        <img src="slika_10.jpeg" alt="Fotografija 10" onclick="openPhoto(this)">
+        <img src="slika_11.jpeg" alt="Fotografija 11" onclick="openPhoto(this)">
+        <img src="slika_12.jpeg" alt="Fotografija 12" onclick="openPhoto(this)">
+
+    </div>
+
+</section>
+
+
+<!-- PRIKAZ FOTOGRAFIJE -->
+
+<div id="photoViewer" class="photo-viewer">
+
+    <span class="close-viewer" onclick="closePhoto()">&times;</span>
+
+    <button class="photo-arrow prev" onclick="changePhoto(-1)">&#10094;</button>
+
+    <img id="viewerImage" src="" alt="Uvećana fotografija">
+
+    <button class="photo-arrow next" onclick="changePhoto(1)">&#10095;</button>
+
+</div>
+
+
+
+    <!-- O MENI -->
+
+    <section class="about" id="omeni">
+
+        <div class="about-image">
+            <img src="ja.jpeg" alt="Fotograf">
+        </div>
+
+        <div class="about-content">
+            <p class="subtitle">NEŠTO O MENI</p>
+            <h2>Kreativnost iz nove perspektive</h2>
+
+            <p>Vjerujem da svaka lokacija, objekt i ideja 
+                zaslužuju biti predstavljeni na najbolji 
+                mogući način.
+                <br>
+               Kroz FPV i cinema snimanje dronom te 
+               zračnu fotografiju stvaram vizualni 
+               sadržaj koji prostoru daje novu 
+               perspektivu, ističe njegove posebnosti i 
+               ostavlja snažan dojam.
+               <br>
+               Osim vizualnog stvaralaštva, bavim se i 
+               izradom modernih web stranica koje 
+               spajaju estetiku, funkcionalnost i 
+               prepoznatljiv identitet.
+               <br>
+               Moj cilj nije samo zabilježiti trenutak ili 
+               izraditi web stranicu, već stvoriti 
+               kvalitetnu prezentaciju koja prenosi priču, 
+               privlači pažnju i ostavlja dojam.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- KONTAKT -->
+
+    <section class="contact" id="kontakt">
+
+        <p class="subtitle">JAVITE MI SE</p>
+        <h2>Imate ideju za fotografiranje?</h2>
+        <p>Slobodno me kontaktirajte za suradnju i upite.</p>
+
+        <a href="kontakt_i.html" class="main-button">
+            Kontaktirajte me
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <a href="#pocetna" class="footer-logo">NIKOLAC.PHOTOGRAPHY</a>
+    <p>© 2026 Nikolac Photography. Sva prava pridržana.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt | Nikolac Photography</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      background: #111;
+      color: white;
+    }
+
+    .kontakt {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      position: relative;
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("slika_13.jpeg") center/cover no-repeat;
+    }
+
+    .kontakt-sadrzaj {
+      width: 100%;
+      max-width: 550px;
+      padding: 45px;
+      background: rgba(15,15,15,0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    }
+
+    .naslov {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .naslov span {
+      color: #b6b6b6;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+    }
+
+    .naslov h1 {
+      font-size: 38px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .naslov p {
+      color: #bbb;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .polje {
+      margin-bottom: 22px;
+    }
+
+    .polje label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .polje input {
+      width: 100%;
+      padding: 15px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .polje input:focus {
+      border-color: white;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .polje input::placeholder {
+      color: #999;
+    }
+
+    .posalji {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      background: white;
+      color: #111;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 8px;
+    }
+
+    .posalji:hover {
+      background: #ccc;
+      transform: translateY(-2px);
+    }
+
+    .povratak {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #bbb;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .povratak:hover {
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .kontakt-sadrzaj {
+        padding: 30px 22px;
+      }
+
+      .naslov h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="kontakt">
+
+  <div class="kontakt-sadrzaj">
+
+    <div class="naslov">
+      <span>Nikolac Photography</span>
+      <h1>Kontaktiraj me</h1>
+      <p>Imaš ideju ili projekt? Javi mi se putem obrasca.</p>
+    </div>
+
+    <form action="https://formsubmit.co/nedo.nikolac1@gmail.com" method="POST">
+
+      <input type="hidden" name="_subject" value="Novi upit - Nikolac Photography">
+      <input type="hidden" name="_captcha" value="true">
+
+      <div class="polje">
+        <label for="ime">Ime i prezime</label>
+        <input
+          type="text"
+          id="ime"
+          name="Ime i prezime"
+          placeholder="Unesi ime i prezime"
+          required>
+      </div>
+
+      <div class="polje">
+        <label for="email">E-mail adresa</label>
+        <input
+          type="email"
+          id="email"
+          name="E-mail"
+          placeholder="nedo.nikolac1@gmail.com"
+          required>
+      </div>
+
+      <div class="polje">
+        <label for="telefon">Broj mobitela</label>
+        <input
+          type="tel"
+          id="telefon"
+          name="Broj mobitela"
+          placeholder="+385..."
+        >
+      </div>
+
+      <button type="submit" class="posalji">
+        Pošalji upit →
+      </button>
+
+    </form>
+
+    <a href="index.html" class="povratak">
+      ← Povratak na početnu
+    </a>
+
+  </div>
+
+</section>
+
+</body>
+</html>
