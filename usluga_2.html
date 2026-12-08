@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izrada web stranica | Nikolac Photography</title>
+<link rel="icon" href="logo.jpeg" type="image/x-icon">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #aaa;
+}
+
+.hero {
+  padding: 100px 8% 70px;
+  text-align: center;
+}
+
+.hero span {
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 75px);
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: auto;
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px 6% 100px;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  margin-bottom: 100px;
+}
+
+.section.reverse {
+  flex-direction: row-reverse;
+}
+
+.section img {
+  width: 50%;
+  height: 390px;
+  object-fit: contain;
+  background: #101010;
+  border-radius: 10px;
+}
+
+.section .text {
+  flex: 1;
+}
+
+.number {
+  color: #888;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+.section p {
+  color: #aaa;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.contact {
+  background: #1b1b1b;
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.contact h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: #aaa;
+  margin-bottom: 30px;
+}
+
+.contact a {
+  display: inline-block;
+  background: white;
+  color: black;
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.contact a:hover {
+  background: #ccc;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .section,
+  .section.reverse {
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 65px;
+  }
+
+  .section img {
+    width: 100%;
+    height: 280px;
+  }
+
+  .section h2 {
+    font-size: 26px;
+  }
+
+  .hero {
+    padding: 75px 6% 50px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NIKOLAC PHOTOGRAPHY</div>
+
+  <nav>
+    <a href="index.html">Početna</a>
+    <a href="usluge.html">Usluge</a>
+    <a href="kontakt_2.html">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span>02 / WEB DESIGN</span>
+  <h1>Izrada web stranica</h1>
+  <p>
+    Vaša ideja zaslužuje kvalitetnu digitalnu prezentaciju.
+    Izrađujemo moderne, pregledne i funkcionalne web stranice
+    prilagođene vašem poslovanju i potrebama.
+  </p>
+</section>
+
+<main class="content">
+
+  <section class="section">
+    <img src="slika_24.png" alt="Moderan dizajn web stranice">
+
+    <div class="text">
+      <span class="number">01 / DIZAJN I IDENTITET</span>
+      <h2>Prvi dojam počinje na internetu</h2>
+      <p>
+        Svaka kvalitetna web stranica počinje dobrim dizajnom.
+        Posebnu pažnju posvećujemo bojama, tipografiji,
+        rasporedu elemenata i vizualnom identitetu kako bi
+        stranica odgovarala karakteru vašeg poslovanja.
+      </p>
+    </div>
+  </section>
+
+  <section class="section reverse">
+    <img src="slika_25.png" alt="Web stranica prilagođena mobitelu">
+
+    <div class="text">
+      <span class="number">02 / RESPONZIVNI DIZAJN</span>
+      <h2>Jednako kvalitetno na svim uređajima</h2>
+      <p>
+        Web stranice prilagođavamo računalima, tabletima
+        i mobilnim uređajima. Bez obzira na veličinu ekrana,
+        sadržaj ostaje pregledan, funkcionalan i jednostavan
+        za korištenje.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <img src="slika_27.png" alt="Izrada funkcionalne web stranice">
+
+    <div class="text">
+      <span class="number">03 / FUNKCIONALNOST</span>
+      <h2>Više od lijepog izgleda</h2>
+      <p>
+        Osim vizualnog izgleda, važna nam je i funkcionalnost.
+        Stranice mogu sadržavati galerije fotografija,
+        kontaktne obrasce, prezentacije usluga, novosti,
+        navigaciju i druge elemente prilagođene projektu.
+      </p>
+    </div>
+  </section>
+
+  <section class="section reverse">
+    <img src="slika_28.png" alt="Gotova profesionalna web stranica">
+
+    <div class="text">
+      <span class="number">04 / VAŠ PROJEKT</span>
+      <h2>Od ideje do gotove stranice</h2>
+      <p>
+        Svaki projekt razvijamo prema potrebama klijenta.
+        Od početnog dogovora i planiranja izgleda do izrade
+        i završnog predstavljanja stranice, cilj je stvoriti
+        digitalno rješenje koje kvalitetno predstavlja
+        vaš rad i poslovanje.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact">
+  <h2>Pokrenimo vaš digitalni projekt</h2>
+  <p>Imate ideju za web stranicu? Javite se i razgovarajmo o mogućnostima.</p>
+  <a href="kontakt_2.html">Zatražite ponudu</a>
+</section>
+
+<a class="back" href="usluge.html">← Povratak na usluge</a>
+
+<footer>
+  © 2026 Nikolac Photography. Sva prava pridržana.
+</footer>
+
+</body>
+</html>
